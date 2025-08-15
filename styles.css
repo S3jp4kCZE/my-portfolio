@@ -1,0 +1,132 @@
+/* ===== Základ ===== */
+:root{
+    --bg:#ffffff;
+    --text:#0b1220;
+    --muted:#4a5568;
+    --brand:#1939B7;
+    --brand-contrast:#ffffff;
+    --surface:#f3f4f6;
+    --border:#d1d5db;
+    --focus:#ffbf47;
+  }
+  
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+    color:var(--text);
+    background:var(--bg);
+  }
+  
+  /* Obrázky a videa responzivně */
+  img, video{max-width:100%;height:auto;display:block}
+  
+  /* Kontejner */
+  .container{max-width:1000px;margin-inline:auto;padding:1.25rem}
+  
+  /* Skip link */
+  .skip-link{position:absolute;left:-9999px;top:auto}
+  .skip-link:focus{left:1rem;top:1rem;z-index:1000;background:#000;color:#fff;padding:.5rem .75rem;border-radius:.5rem}
+  
+  /* ===== Header & Navigace ===== */
+  .site-header{background:var(--surface);border-bottom:1px solid var(--border)}
+  .header-row{
+    display:-webkit-box;              /* vendor prefix (Step 6)  */
+    display:-ms-flexbox;
+    display:flex;
+    -webkit-box-align:center;
+        -ms-flex-align:center;
+            align-items:center;
+    -webkit-box-pack:justify;
+        -ms-flex-pack:justify;
+            justify-content:space-between;
+    gap:.75rem;
+  }
+  .brand{font-weight:700;text-decoration:none;color:var(--text)}
+  
+  .site-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.75rem;flex-wrap:wrap}
+  .site-nav a{
+    display:inline-block;padding:.5rem .75rem;border-radius:.5rem;text-decoration:none;color:var(--text)
+  }
+  .site-nav a:focus-visible,
+  .site-nav a:hover{background:var(--brand);color:var(--brand-contrast);outline:none}
+  
+  /* Hamburger */
+  .nav-toggle{display:none;background:transparent;border:0;padding:.4rem;border-radius:.5rem}
+  .nav-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .nav-toggle__bar{width:28px;height:2px;background:var(--text);position:relative;display:block}
+  .nav-toggle__bar::before,.nav-toggle__bar::after{
+    content:"";position:absolute;left:0;right:0;height:2px;background:var(--text)
+  }
+  .nav-toggle__bar::before{top:-7px}
+  .nav-toggle__bar::after{top:7px}
+  
+  /* ===== Typografie ===== */
+  h1,h2,h3{line-height:1.25;margin:.5rem 0 1rem}
+  h1{font-size:2rem}
+  h2{font-size:1.5rem}
+  p{margin:.5rem 0 1rem}
+  
+  /* ===== Projekty (karty) ===== */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .btn{
+    display:inline-block;border:1px solid transparent;border-radius:.6rem;padding:.55rem 1rem;
+    background:var(--brand);color:var(--brand-contrast);text-decoration:none;text-align:center;cursor:pointer
+  }
+  .btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .btn--ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+  .btn--ghost:hover{border-color:var(--brand);color:var(--brand)}
+  
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1rem
+  }
+  .project{
+    background:#fff;border:1px solid var(--border);border-radius:.8rem;overflow:hidden;
+    -webkit-box-shadow:0 1px 2px rgba(0,0,0,.05); /* vendor prefix */
+            box-shadow:0 1px 2px rgba(0,0,0,.05)
+  }
+  .project__content{padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+  
+  /* ===== Skills s ::before ikonami ===== */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;padding:0;margin:0;list-style:none}
+  .skills li{
+    position:relative;background:var(--surface);border:1px solid var(--border);border-radius:.5rem;
+    padding:.55rem .75rem .55rem 2rem
+  }
+  .skills li::before{
+    content:"✓";position:absolute;left:.6rem;top:50%;transform:translateY(-50%);
+    font-weight:700;color:var(--brand)
+  }
+  
+  /* ===== Formulář ===== */
+  form{display:grid;gap:.75rem;max-width:680px}
+  label{font-weight:600}
+  input, textarea, button{font:inherit}
+  input, textarea{
+    width:100%;padding:.6rem .7rem;border:1px solid var(--border);border-radius:.5rem;
+    background:#fff;color:var(--text)
+  }
+  input:focus-visible, textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .error-msg{color:#c1121f;font-size:.9rem}
+  
+  /* ===== Footer ===== */
+  .site-footer{margin-top:3rem;border-top:1px solid var(--border);padding:1rem 0;color:var(--muted)}
+  
+  /* ===== Responsivní breakpoint 768 px ===== */
+  @media (max-width: 768px){
+    .nav-toggle{display:inline-block}
+    .site-nav{
+      position:absolute;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--border);
+      max-height:0;overflow:hidden;transition:max-height .2s ease
+    }
+    .site-nav.is-open{max-height:260px}
+    .site-nav ul{flex-direction:column;padding:.5rem}
+  }
+  
+  /* Reduce motion preference */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
+  }
+  

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Portfolio vývojáře – Ukázkový web</title>
+  <meta name="description" content="Osobní portfolio vývojáře: o mně, projekty, dovednosti a kontaktní formulář. Přístupné, responzivní a SEO-friendly." />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Přeskočit na obsah</a>
+
+  <!-- Header + Navigation -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#about">Portfolio</a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-toggle"
+              aria-controls="primary-nav"
+              aria-expanded="false"
+              aria-label="Zobrazit / skrýt navigaci">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Hlavní navigace" role="navigation">
+        <ul>
+          <li><a href="#about">O mně</a></li>
+          <li><a href="#projects">Projekty</a></li>
+          <li><a href="#skills">Dovednosti</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- About -->
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">O mně</h2>
+      <p>Jsem full-stack vývojář (.NET, Java, JavaScript). Tvořím rychlé a přístupné webové aplikace
+         se zaměřením na čistou architekturu, použitelnost a výkon.</p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projekty</h2>
+
+      <!-- Filtry kategorií -->
+      <div class="filters" role="group" aria-label="Filtr projektů">
+        <button class="btn btn--ghost" data-filter="all">Vše</button>
+        <button class="btn btn--ghost" data-filter="web">Web</button>
+        <button class="btn btn--ghost" data-filter="ecommerce">E-shop</button>
+        <button class="btn btn--ghost" data-filter="devops">DevOps</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project" data-category="web">
+          <figure>
+            <img src="project-1.png"
+                 alt="Náhled aplikace Správa úloh – kanban tabule s úkoly" />
+            <figcaption>Správa úloh – Blazor SPA</figcaption>
+          </figure>
+          <div class="project__content">
+            <h3>TaskBoard</h3>
+            <p>Real-time aktualizace přes WebSocket, filtrování a přístupnost podle WCAG.</p>
+            <a class="btn" href="#" aria-label="Detail projektu TaskBoard">Detail</a>
+          </div>
+        </article>
+
+        <article class="project" data-category="ecommerce">
+          <figure>
+            <img src="project-2.png"
+                 alt="E-shop s košíkem a kartou produktu" />
+            <figcaption>E-shop – .NET + React</figcaption>
+          </figure>
+          <div class="project__content">
+            <h3>ShopLite</h3>
+            <p>Modulární e-commerce s platební bránou, CI/CD a testy.</p>
+            <a class="btn" href="#" aria-label="Detail projektu ShopLite">Detail</a>
+          </div>
+        </article>
+
+        <article class="project" data-category="devops">
+          <figure>
+            <img src="project-3.png"
+                 alt="Admin dashboard s grafy metrik" />
+            <figcaption>Monitoring mikroservis</figcaption>
+          </figure>
+          <div class="project__content">
+            <h3>OpsDash</h3>
+            <p>Dashboard pro logy, alerting a metriky. Nasazení v Kubernetes.</p>
+            <a class="btn" href="#" aria-label="Detail projektu OpsDash">Detail</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Dovednosti</h2>
+      <ul class="skills" role="list">
+        <li>.NET 8 / C#</li>
+        <li>Java / Spring Boot</li>
+        <li>JavaScript / TypeScript / React</li>
+        <li>Blazor / SignalR / WebSocket</li>
+        <li>PostgreSQL / EF Core</li>
+        <li>Docker / Kubernetes / CI-CD</li>
+        <li>Přístupnost (a11y), SEO</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Kontakt</h2>
+      <form action="#" method="post" aria-describedby="form-help" novalidate>
+        <p id="form-help">Pole označená (*) jsou povinná.</p>
+
+        <label for="name">Jméno (*)</label>
+        <input id="name" name="name" type="text" required autocomplete="name" />
+
+        <label for="email">E-mail (*)</label>
+        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" />
+
+        <label for="subject">Předmět</label>
+        <input id="subject" name="subject" type="text" />
+
+        <label for="message">Zpráva (*)</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <button class="btn" type="submit">Odeslat</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <small>&copy; <span id="year"></span> Portfolio vývojáře</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
